@@ -362,7 +362,7 @@ footer a{color:var(--terracotta)}
 #ha-overlay,
 #lg-overlay,
 #ts-overlay,
-#aa-overlay {
+#ag-overlay {
   display: none;
   position: fixed;
   inset: 0;
@@ -372,13 +372,13 @@ footer a{color:var(--terracotta)}
 #ha-overlay.open,
 #lg-overlay.open,
 #ts-overlay.open,
-#aa-overlay.open {
+#ag-overlay.open {
   display: block;
 }
 #ha-overlay iframe,
 #lg-overlay iframe,
 #ts-overlay iframe,
-#aa-overlay iframe {
+#ag-overlay iframe {
   width: 100%;
   height: 100%;
   border: none;
@@ -652,27 +652,20 @@ footer a{color:var(--terracotta)}
         </div>
       </div>
 
-      <!-- Financial Services x AI Explainability -->
-      <div class="proj-cs-card" onclick="openAAPanel()" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;cursor:pointer">
-        <div class="pcs-tag">PM Case Study 003 &middot; Financial Services &middot; AI/ML</div>
-        <div class="pcs-title">Financial Services x AI Explainability</div>
-        <div class="pcs-sub">AuditAI</div>
-        <div class="pcs-desc">A self-serve audit trail generator for Model Risk Managers. Built a working prototype that turns fraud-model outputs, SHAP drivers, and performance metrics into plain-English SR 26-2 documentation a compliance team can review.</div>
-        <div class="pcs-meta">
-          <span class="pcs-chip">AI Explainability</span>
-          <span class="pcs-chip">FinTech / RegTech</span>
-          <span class="pcs-chip">Compliance</span>
-          <span class="pcs-chip">LLM + Audit Trail</span>
-        </div>
+      <!-- AgentGate -->
+      <div class="proj-cs-card" onclick="openAGPanel()" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;cursor:pointer">
+        <div class="pcs-tag">PM Case Study 004 &middot; Financial Market Infrastructure &middot; Agentic AI</div>
+        <div class="pcs-title">The Agent That Knows When to Stop</div>
+        <div class="pcs-sub">AgentGate</div>
+        <div class="pcs-desc">DTCC built its AI governance for copilots that suggest. Now it is deploying agents that act. Designed a governance console where an AI agent triages a failed trade on its own, stops at its authority limit, and hands a human the three facts needed to decide. Grounded in real SEC fails-to-deliver data.</div>
+        <div class="pcs-meta"><span class="pcs-chip">Agentic AI Governance</span><span class="pcs-chip">Permission Design</span><span class="pcs-chip">Post-Trade Operations</span><span class="pcs-chip">Data Analysis</span><span class="pcs-chip">Human-in-the-Loop</span></div>
         <div class="case-actions">
-          <button class="case-btn" type="button" onclick="toggleSummary(event,'aa-summary')">Summarise</button>
-          <button class="case-btn primary" type="button" onclick="event.stopPropagation(); openAAPanel();">Deep dive</button>
-          <a class="case-btn" href="https://shagunsharma08.github.io/auditai-mvp/" target="_blank" onclick="event.stopPropagation();">Prototype</a>
+          <button class="case-btn" type="button" onclick="toggleSummary(event,'ag-summary')">Summarise</button>
+          <button class="case-btn primary" type="button" onclick="event.stopPropagation(); openAGPanel();">Deep dive</button>
+          <a class="case-btn" href="https://agent-gate-demo.lovable.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Prototype</a>
         </div>
-        <div class="summary-box" id="aa-summary">A RegTech explainability product for financial-services model-risk teams. AuditAI turns model outputs, SHAP drivers, and performance metrics into plain-English audit documentation, helping compliance reviewers understand and trust AI decisions faster.</div>
-        <div class="pcs-footer">
-          <span class="pcs-time">Working prototype &middot; 4-week PM build</span>
-        </div>
+        <div class="summary-box" id="ag-summary">A governance concept for AI agents in post-trade settlement. AgentGate lets an agent detect, classify and research a failed trade alone, then pauses at a policy-defined authority limit and gives a human analyst a clear decision screen. It shows how a market infrastructure firm could move from approving AI projects to governing every AI action.</div>
+        <div class="pcs-footer"><span class="pcs-time">Independent concept &middot; Built with Lovable, Perplexity &amp; Google Sheets &middot; Nov 2026</span></div>
       </div>
 
       <!-- The PM's Own Workflow -->
@@ -801,8 +794,9 @@ footer a{color:var(--terracotta)}
     <button type="button" onclick="openHAPanel()">Hawaiian Airlines case study</button>
     <button type="button" onclick="openLGPanel()">LeaseGuard case study</button>
     <button type="button" onclick="openTSPanel()">TradeScale AI case study</button>
-    <button type="button" onclick="openAAPanel()">AuditAI case study</button>
-    <a href="https://shagunsharma08.github.io/auditai-mvp/" target="_blank">AuditAI prototype</a>
+    <button type="button" onclick="openAGPanel()">AgentGate case study</button>
+    <a href="https://agent-gate-demo.lovable.app/" target="_blank">AgentGate prototype</a>
+    <a href="https://github.com/shagunsharma08/agentgate" target="_blank" rel="noopener noreferrer">AgentGate GitHub</a>
     <a href="https://trade-skill-master.lovable.app/" target="_blank">TradeScale prototype</a>
     <a href="https://calendly.com/shagun5harma" target="_blank">Book time on Calendly</a>
     <a href="https://www.linkedin.com/in/shagun/" target="_blank">LinkedIn</a>
@@ -829,6 +823,10 @@ document.addEventListener('keydown', function(e) {
 
 const shagunAnswers = [
   {
+    match: ['agentgate', 'agent gate', 'post-trade', 'settlement', 'governance'],
+    text: "A governance concept for AI agents in post-trade settlement. AgentGate lets an agent detect, classify and research a failed trade alone, then pauses at a policy-defined authority limit and gives a human analyst a clear decision screen. It shows how a market infrastructure firm could move from approving AI projects to governing every AI action."
+  },
+  {
     match: ['summary', 'about her', 'who is she', 'profile'],
     text: "Shagun is currently pursuing an M.S. in Management of Technology at NYU, with a focus on product management, AI/ML, generative AI programming, and analytics. Before NYU, she spent three years at Deloitte working across enterprise transformation programs for clients including Citibank, Wells Fargo, UBS, and Hawaiian Airlines. That gave her hands-on experience in consulting, regulatory compliance, process improvement, stakeholder management, operating-model design, and AI-enabled modernization. Earlier, at LT Foods and in product marketing roles, she worked on brand activation, launch execution, campaign operations, and GTM work, so her profile sits at the intersection of product, AI, consulting, compliance, and marketing."
   },
@@ -838,19 +836,19 @@ const shagunAnswers = [
   },
   {
     match: ['where should i start', 'start'],
-    text: "Choose the path that matches your lens. If you are a PM hiring manager, start with the case studies because they show how she frames problems, chooses trade-offs, prototypes solutions, and connects product decisions to outcomes. If you are on an AI/ML team, start with AuditAI, LeaseGuard, and the UBS ML work: the signal is applied AI judgment around usefulness, data dependency, trust, and explainability. If you are a recruiter, start with Deloitte enterprise programs, Fortune 500 clients, NYU product/AI work, live prototypes, certifications, and the contact links. If you are a founder, start with prototypes and GTM: she moves from messy insight to market framing, a testable product surface, and adoption logic."
+    text: "Choose the path that matches your lens. If you are a PM hiring manager, start with the case studies because they show how she frames problems, chooses trade-offs, prototypes solutions, and connects product decisions to outcomes. If you are on an AI/ML team, start with AgentGate, LeaseGuard, and the UBS ML work: the signal is applied AI judgment around usefulness, data dependency, trust, and explainability. If you are a recruiter, start with Deloitte enterprise programs, Fortune 500 clients, NYU product/AI work, live prototypes, certifications, and the contact links. If you are a founder, start with prototypes and GTM: she moves from messy insight to market framing, a testable product surface, and adoption logic."
   },
   {
     match: ['different', 'other pm', 'apart'],
     text: "I believe Shagun is different because she does not treat product as just screens and specs. She understands the messy middle: stakeholders, workflows, risk, data, business cases, and adoption. I would bet she is an asset to a team because she can make ambiguous problems feel concrete and movable."
   },
   {
-    match: ['her projects', 'projects', 'pm case studies', 'case studies', 'audit', 'auditai', 'leaseguard', 'tradescale'],
-    text: "Her PM case-study set has three main stories. LeaseGuard turns scattered NYC building data into a 30-second renter-safety answer. TradeScale AI tackles the skilled-trades credentialing gap with a B2B product thesis around proof of capability, employer trust, and marketplace sequencing. AuditAI addresses financial-services explainability by turning model outputs, SHAP drivers, and performance metrics into plain-English audit documentation. I would also view Hawaiian Airlines as the consulting case that shows how she translates operational complexity into ROI, executive buy-in, and a modernization pitch."
+    match: ['her projects', 'projects', 'pm case studies', 'case studies', 'agentgate', 'agent gate', 'governance', 'leaseguard', 'tradescale'],
+    text: "Her PM case-study set has three main stories. LeaseGuard turns scattered NYC building data into a 30-second renter-safety answer. TradeScale AI tackles the skilled-trades credentialing gap with a B2B product thesis around proof of capability, employer trust, and marketplace sequencing. AgentGate explores permission-based governance for AI agents in post-trade settlement: autonomous investigation, explicit authority limits, and a clear handoff to a human analyst. I would also view Hawaiian Airlines as the consulting case that shows how she translates operational complexity into ROI, executive buy-in, and a modernization pitch."
   },
   {
     match: ['ship', 'prototype', 'built', 'real products'],
-    text: "Yes. I would not describe her as someone who only writes strategy decks. She has live prototypes for LeaseGuard, TradeScale AI, and AuditAI, and she also worked with engineering at UBS on an ML classification model trained on a 20,000-record compliance dataset."
+    text: "Yes. I would not describe her as someone who only writes strategy decks. She has live prototypes for LeaseGuard, TradeScale AI, and AgentGate, and she also worked with engineering at UBS on an ML classification model trained on a 20,000-record compliance dataset."
   },
   {
     match: ['ai', 'ml', 'machine learning', 'llm', 'gemini'],
@@ -858,7 +856,7 @@ const shagunAnswers = [
   },
   {
     match: ['strongest'],
-    text: "If I were choosing her strongest proof, I would look at Hawaiian Airlines, LeaseGuard, TradeScale AI, and AuditAI together. They show range: enterprise ROI storytelling, consumer AI workflow design, B2B market strategy, and financial-services explainability."
+    text: "If I were choosing her strongest proof, I would look at Hawaiian Airlines, LeaseGuard, TradeScale AI, and AgentGate together. They show range: enterprise ROI storytelling, consumer AI workflow design, B2B market strategy, and action-level AI governance."
   },
   {
     match: ['hawaiian', 'airlines', 'deloitte'],
@@ -937,8 +935,8 @@ if (evidenceToggle && evidenceDrawer) {
 <div id="ts-overlay">
   <iframe id="ts-iframe" src="" title="TradeScale AI Case Study"></iframe>
 </div>
-<div id="aa-overlay">
-  <iframe id="aa-iframe" src="" title="AuditAI Case Study"></iframe>
+<div id="ag-overlay">
+  <iframe id="ag-iframe" src="" title="AgentGate Case Study"></iframe>
 </div>
 
 <script>
@@ -988,18 +986,18 @@ function closeTSPanel() {
   document.body.style.overflow = '';
 }
 
-function openAAPanel() {
-  var overlay = document.getElementById('aa-overlay');
-  var iframe  = document.getElementById('aa-iframe');
+function openAGPanel() {
+  var overlay = document.getElementById('ag-overlay');
+  var iframe  = document.getElementById('ag-iframe');
   if (!iframe.src || iframe.src === window.location.href) {
-    iframe.src = 'auditai_casestudy.html';
+    iframe.src = 'agentgate_casestudy.html';
   }
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-function closeAAPanel() {
-  document.getElementById('aa-overlay').classList.remove('open');
+function closeAGPanel() {
+  document.getElementById('ag-overlay').classList.remove('open');
   document.body.style.overflow = '';
 }
 
@@ -1009,7 +1007,7 @@ window.addEventListener('message', function(e) {
     closeHAPanel();
     closeLGPanel();
     closeTSPanel();
-    closeAAPanel();
+    closeAGPanel();
   }
   if (e.data === 'closeHA') {
     closeHAPanel();
@@ -1028,7 +1026,7 @@ document.addEventListener('keydown', function(e) {
     closeHAPanel();
     closeLGPanel();
     closeTSPanel();
-    closeAAPanel();
+    closeAGPanel();
   }
 });
 </script>
