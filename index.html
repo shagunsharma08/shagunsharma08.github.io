@@ -668,21 +668,20 @@ footer a{color:var(--terracotta)}
         <div class="pcs-footer"><span class="pcs-time">Independent concept &middot; Built with Lovable, Perplexity &amp; Google Sheets &middot; Nov 2026</span></div>
       </div>
 
-      <!-- The PM's Own Workflow -->
-      <div class="proj-cs-card" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;cursor:default">
-        <div class="pcs-tag">In Progress &middot; Product Tools &middot; AI/ML</div>
-        <div class="pcs-title">The PM's Own Workflow</div>
-        <div class="pcs-sub" style="color:var(--muted);font-weight:700">Coming Soon</div>
-        <div class="pcs-desc">The gap between a product insight and a structured PRD is where most PM work gets lost. Messy notes from user interviews, Slack threads, support tickets, turning that into a crisp problem statement and prioritized requirements is still manual and slow. An AI-assisted insight-to-PRD pipeline where you paste raw research and get a structured draft back with confidence scores on each assumption. Technically interesting (RAG + structured output), and a perfect interview artifact.</div>
-        <div class="pcs-meta">
-          <span class="pcs-chip">RAG + Structured Output</span>
-          <span class="pcs-chip">PM Tooling</span>
-          <span class="pcs-chip">User Research</span>
-          <span class="pcs-chip">PRD Automation</span>
+      <!-- Clean Handoff -->
+      <div class="proj-cs-card" onclick="window.location.href='clean_handoff_casestudy.html'" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;cursor:pointer">
+        <div class="pcs-tag">PM Case Study 005 &middot; Banking &middot; Customer Experience / AI</div>
+        <div class="pcs-title">The Handoff That Keeps the Whole Case</div>
+        <div class="pcs-sub">Clean Handoff</div>
+        <div class="pcs-desc">A debit-card dispute should not restart when AI chat transfers to a person. Built a customer-reviewed, source-linked brief that preserves statements, promises, and case status. Grounded in a CFPB complaint review and public Deloitte research; evaluated on six fictional scenarios.</div>
+        <div class="pcs-meta"><span class="pcs-chip">Customer Research</span><span class="pcs-chip">Human-in-the-Loop</span><span class="pcs-chip">Source Validation</span><span class="pcs-chip">Python / Streamlit</span></div>
+        <div class="case-actions">
+          <button class="case-btn" type="button" onclick="toggleSummary(event,'ch-summary')">Summarise</button>
+          <a class="case-btn primary" href="clean_handoff_casestudy.html" onclick="event.stopPropagation();">Deep dive</a>
+          <a class="case-btn" href="https://clean-handoff.streamlit.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Prototype</a>
         </div>
-        <div class="pcs-footer">
-          <span class="pcs-time">Working prototype &middot; 4-week PM build</span>
-        </div>
+        <div class="summary-box" id="ch-summary">Clean Handoff keeps customer statements separate from bank records, preserves corrections and source messages, and flags promises that the case system does not support. A review of 25 complaint narratives surfaced seven relevant handoff failures; all six fictional prototype scenarios passed the author's expected-outcome checks. Real customer effort and agent-time benefits remain unmeasured.</div>
+        <div class="pcs-footer"><span class="pcs-time">Independent project &middot; Python, Streamlit &amp; Gemini &middot; Nov 2026</span></div>
       </div>
     </div>
   </div>
@@ -843,8 +842,8 @@ const shagunAnswers = [
     text: "I believe Shagun is different because she does not treat product as just screens and specs. She understands the messy middle: stakeholders, workflows, risk, data, business cases, and adoption. I would bet she is an asset to a team because she can make ambiguous problems feel concrete and movable."
   },
   {
-    match: ['her projects', 'projects', 'pm case studies', 'case studies', 'agentgate', 'agent gate', 'governance', 'leaseguard', 'tradescale'],
-    text: "Her PM case-study set has three main stories. LeaseGuard turns scattered NYC building data into a 30-second renter-safety answer. TradeScale AI tackles the skilled-trades credentialing gap with a B2B product thesis around proof of capability, employer trust, and marketplace sequencing. AgentGate explores permission-based governance for AI agents in post-trade settlement: autonomous investigation, explicit authority limits, and a clear handoff to a human analyst. I would also view Hawaiian Airlines as the consulting case that shows how she translates operational complexity into ROI, executive buy-in, and a modernization pitch."
+    match: ['her projects', 'projects', 'pm case studies', 'case studies', 'agentgate', 'agent gate', 'governance', 'leaseguard', 'tradescale', 'clean handoff', 'handoff'],
+    text: "Her PM case-study set has four main stories. LeaseGuard turns scattered NYC building data into a 30-second renter-safety answer. TradeScale AI tackles the skilled-trades credentialing gap with a B2B product thesis around proof of capability and employer trust. AgentGate explores permission-based governance for AI agents in post-trade settlement. Clean Handoff improves the AI-to-human transition in card disputes: customer-reviewed statements, traceable sources, and promises checked against case status. I would also view Hawaiian Airlines as the consulting case that shows how she translates operational complexity into ROI, executive buy-in, and a modernization pitch."
   },
   {
     match: ['ship', 'prototype', 'built', 'real products'],
